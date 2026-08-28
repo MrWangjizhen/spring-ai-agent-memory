@@ -1,8 +1,13 @@
 # Spring AI Agent Memory
 
+[![CI](https://github.com/MrWangjizhen/spring-ai-agent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/MrWangjizhen/spring-ai-agent-memory/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Java](https://img.shields.io/badge/Java-21-blue.svg)](https://openjdk.org/projects/jdk/21/)
+[![Spring AI](https://img.shields.io/badge/Spring%20AI-1.0.0-6DB33F.svg)](https://spring.io/projects/spring-ai)
+
 Spring AI Agent Memory 是一个可插拔的 Agent 记忆 starter，目标是把用户画像、短期记忆、长期记忆、记忆路由、记忆抽取、隐私过滤和可观测性封装成独立模块，让业务 Agent 通过 `Advisor` 非侵入式接入记忆能力。
 
-当前项目是可发布到 GitHub 的独立工程，不依赖任何具体业务应用。
+当前项目是实验性的独立工程，不依赖任何具体业务应用。建议在生产接入前先评估隐私、审计、一致性和存储运维边界。
 
 ## 模块
 
@@ -74,9 +79,9 @@ flowchart TD
 
 ```xml
 <dependency>
-    <groupId>io.github.agentmemory</groupId>
+    <groupId>io.github.mrwangjizhen</groupId>
     <artifactId>agent-memory-spring-boot-starter</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0-alpha.1</version>
 </dependency>
 ```
 
@@ -233,10 +238,9 @@ mvn package -DskipTests
 - 不允许模型参与路由、抽取或画像更新决策的确定性流程。
 - 对跨用户、跨租户隔离有严格合规要求，但没有自行实现租户级隔离和权限控制的系统。
 
-## 开源发布前建议
+## 发布与路线图
 
-- 替换 `pom.xml` 中的 GitHub URL、SCM 和 developer 信息。
-- 增加完整 Apache-2.0 LICENSE 文本。
-- 增加 Maven Central 发布 profile，包括 GPG、sources、javadocs 和 staging 配置。
-- 增加长期记忆 metadata index，实现列表、导出、审计和更可靠的数据删除。
-- 增加 MongoDB、Qdrant 和真实 Spring AI `ChatClient` 集成测试。
+- 发布流程见 [Release Guide](docs/release.md)。
+- 当前建议版本阶段为 `alpha`，不承诺 API 稳定。
+- 后续需要补充 MongoDB、Qdrant 和真实 Spring AI `ChatClient` 集成测试。
+- 增加用户授权记录、删除审计和数据保留策略接口。

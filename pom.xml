@@ -10,14 +10,14 @@
         <relativePath/>
     </parent>
 
-    <groupId>io.github.agentmemory</groupId>
+    <groupId>io.github.mrwangjizhen</groupId>
     <artifactId>spring-ai-agent-memory</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0-alpha.1</version>
     <packaging>pom</packaging>
 
     <name>Spring AI Agent Memory</name>
     <description>Pluggable agent memory starter for Spring AI.</description>
-    <url>https://github.com/agentmemory/spring-ai-agent-memory</url>
+    <url>https://github.com/MrWangjizhen/spring-ai-agent-memory</url>
 
     <licenses>
         <license>
@@ -29,16 +29,17 @@
 
     <developers>
         <developer>
-            <id>agentmemory</id>
-            <name>Agent Memory Maintainers</name>
+            <id>MrWangjizhen</id>
+            <name>Wang Jizhen</name>
+            <url>https://github.com/MrWangjizhen</url>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/agentmemory/spring-ai-agent-memory.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/agentmemory/spring-ai-agent-memory.git</developerConnection>
+        <connection>scm:git:https://github.com/MrWangjizhen/spring-ai-agent-memory.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/MrWangjizhen/spring-ai-agent-memory.git</developerConnection>
         <tag>HEAD</tag>
-        <url>https://github.com/agentmemory/spring-ai-agent-memory</url>
+        <url>https://github.com/MrWangjizhen/spring-ai-agent-memory</url>
     </scm>
 
     <properties>
@@ -47,6 +48,8 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
         <spring-ai.version>1.0.0</spring-ai.version>
+        <central-publishing-maven-plugin.version>0.11.0</central-publishing-maven-plugin.version>
+        <maven-gpg-plugin.version>3.2.7</maven-gpg-plugin.version>
     </properties>
 
     <modules>
@@ -107,4 +110,53 @@
             </plugins>
         </pluginManagement>
     </build>
+
+    <profiles>
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>${maven-gpg-plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>central-publish</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>${central-publishing-maven-plugin.version}</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>false</autoPublish>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
